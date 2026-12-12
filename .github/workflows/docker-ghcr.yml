@@ -77,14 +77,13 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: abhi1693/actions/.github/workflows/docker-build-push.yml@3f57777054410f3f0e59b58ba7e16dc51288c5fd
+    uses: abhi1693/actions/.github/workflows/docker-build-push.yml@4f96f7f9f779f7d407e50c49e83bfd8a993487a5 # v1.2.0
     with:
-      runs-on: ubuntu-24.04-arm
+      enable-cache: true
+      matrix: '[{"runner":"ubuntu-24.04","platform":"linux/amd64"},{"runner":"ubuntu-24.04-arm","platform":"linux/arm64"}]'
       image: ghcr.io/abhi1693/music-assistant-skill
       context: .
       file: Dockerfile
-      platforms: linux/amd64,linux/arm64
-      qemu: true
       cache-scope: music-assistant-skill
       push: ${{ github.event_name != 'pull_request' }}
       tags: |
